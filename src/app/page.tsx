@@ -17,7 +17,8 @@ import {
   SiTailwindcss,
   SiTypescript,
 } from "react-icons/si";
-import { FaJava, FaGithub, FaLinkedin, FaInstagram, FaLaravel, FaGamepad, FaExternalLinkAlt, FaMobileAlt } from "react-icons/fa";
+import { SiEpicgames } from "react-icons/si";
+import { FaJava, FaGithub, FaLinkedin, FaInstagram, FaLaravel, FaGamepad, FaExternalLinkAlt, FaMobileAlt, FaSteam, FaAndroid, FaDesktop } from "react-icons/fa";
 import Link from "next/link";
 import GeminiChat from "@/components/GeminiChat";
 import ClayNav from "@/components/ClayNav";
@@ -191,6 +192,16 @@ export default function Home() {
     },
   ];
 
+  // Most-played games from the public Steam profile (steamcommunity.com/profiles/76561199491274713)
+  const steamGames = [
+    { name: "PEAK", logo: "/games/peak.jpg", hours: "117" },
+    { name: "Heartopia", logo: "/games/heartopia.jpg", hours: "1,239" },
+    { name: "Apex Legends", logo: "/games/apex-legends.jpg", hours: "5.4" },
+    { name: "R.E.P.O.", logo: "/games/repo.jpg", hours: "0.5" },
+    { name: "Wild Terra 2: New Lands", logo: "/games/wild-terra-2.jpg", hours: "0.3" },
+    { name: "Masks of the Void: Origins", logo: "/games/masks-of-the-void.jpg", hours: "0.2" },
+  ];
+
   const skills = [
     { name: "Kotlin", icon: <SiKotlin className="w-8 h-8" /> },
     { name: "Android", icon: <SiAndroid className="w-8 h-8" /> },
@@ -219,6 +230,7 @@ export default function Home() {
           { href: "#experience", label: "Experience" },
           { href: "#projects", label: "Projects" },
           { href: "#skills", label: "Skills" },
+          { href: "#games", label: "Games" },
         ]}
       />
 
@@ -454,7 +466,7 @@ export default function Home() {
         </section>
 
         {/* Skills Section */}
-        <section id="skills" className="scroll-mt-28 pb-24 print:break-before-page">
+        <section id="skills" className="scroll-mt-28 print:break-before-page">
           <SectionTitle color="bg-amber-200">Skills</SectionTitle>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6">
             {skills.map((skill, idx) => (
@@ -480,6 +492,186 @@ export default function Home() {
             ))}
           </div>
         </section>
+
+        {/* Games I Play Section */}
+        <section id="games" className="scroll-mt-28 pb-24 print:break-before-page">
+          <SectionTitle color="bg-lime-200">Games I Play</SectionTitle>
+          <div className="grid md:grid-cols-2 gap-8">
+            {/* PC — Steam & Epic */}
+            <motion.div
+              custom={0}
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, margin: "-60px" }}
+              whileHover={{ y: -8, rotate: -0.6 }}
+              className="clay bg-sky-200 p-7 flex flex-col break-inside-avoid relative overflow-hidden"
+            >
+              <div className="absolute -top-6 -right-6 w-24 h-24 bg-violet-200 clay rounded-full! animate-float-slow print:hidden" />
+              <div className="relative flex items-center gap-4 mb-6">
+                <span className="clay-sm bg-surface text-2xl w-14 h-14 flex items-center justify-center text-sky-700 animate-float">
+                  <FaDesktop />
+                </span>
+                <div>
+                  <h3 className="text-2xl md:text-3xl font-black text-slate-800">PC</h3>
+                  <p className="font-bold text-sky-800">Steam &amp; Epic Games</p>
+                </div>
+              </div>
+
+              <div className="relative flex flex-col gap-4 flex-grow">
+                <motion.a
+                  href="https://steamcommunity.com/profiles/76561199491274713/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="clay-sm bg-surface p-5 flex items-center gap-4 group"
+                >
+                  <span className="clay-sm bg-sky-100 text-sky-700 p-3 text-3xl flex items-center justify-center group-hover:animate-wiggle">
+                    <FaSteam />
+                  </span>
+                  <span className="flex-1">
+                    <span className="block text-lg font-black text-slate-800">Steam</span>
+                    <span className="block text-sm font-semibold text-slate-500">
+                      My main PC gaming profile &amp; library
+                    </span>
+                  </span>
+                  <span className="clay-btn bg-sky-400 text-white p-2.5 shrink-0">
+                    <FaExternalLinkAlt className="w-3.5 h-3.5" />
+                  </span>
+                </motion.a>
+
+                {/* Steam games list */}
+                <div className="clay-sm bg-surface/60 p-4">
+                  <div className="flex items-center justify-between gap-2 mb-3 px-1">
+                    <span className="text-sm font-black uppercase tracking-wide text-sky-900">
+                      Steam Games
+                    </span>
+                    <span className="text-xs font-bold text-slate-500">hours on record</span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    {steamGames.map((game) => (
+                      <motion.div
+                        key={game.name}
+                        whileHover={{ y: -4, scale: 1.03 }}
+                        whileTap={{ scale: 0.97 }}
+                        className="clay-sm bg-surface p-2 flex flex-col gap-1.5"
+                        title={`${game.name} — ${game.hours} hours on record`}
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={game.logo}
+                          alt={game.name}
+                          width={184}
+                          height={69}
+                          className="w-full h-auto rounded-lg"
+                          loading="lazy"
+                        />
+                        <div className="flex items-center justify-between gap-1 px-1">
+                          <span className="text-xs font-extrabold text-slate-700 truncate">
+                            {game.name}
+                          </span>
+                          <span className="clay-sm rounded-full! bg-sky-100 px-2 py-0.5 text-[10px] font-black text-sky-800 shrink-0">
+                            {game.hours} h
+                          </span>
+                        </div>
+                      </motion.div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="clay-sm bg-surface/60 p-5 flex items-center gap-4">
+                  <span className="clay-sm bg-violet-100 text-violet-700 p-3 text-3xl flex items-center justify-center">
+                    <SiEpicgames />
+                  </span>
+                  <span className="flex-1">
+                    <span className="block text-lg font-black text-slate-800">Epic Games</span>
+                    <span className="block text-sm font-semibold text-slate-500">
+                      Profile &amp; game list coming soon
+                    </span>
+                  </span>
+                  <span className="clay-sm rounded-full! bg-amber-200 px-3 py-1 text-xs font-black uppercase text-amber-900 shrink-0 animate-pulse">
+                    Menyusul
+                  </span>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Android Mobile — PUBG & Minecraft */}
+            <motion.div
+              custom={1}
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, margin: "-60px" }}
+              whileHover={{ y: -8, rotate: 0.6 }}
+              className="clay bg-lime-200 p-7 flex flex-col break-inside-avoid relative overflow-hidden"
+            >
+              <div className="absolute -top-6 -right-6 w-24 h-24 bg-amber-200 clay rounded-full! animate-float-slow print:hidden" />
+              <div className="relative flex items-center gap-4 mb-6">
+                <span className="clay-sm bg-surface text-3xl w-14 h-14 flex items-center justify-center text-lime-700 animate-float">
+                  <FaAndroid />
+                </span>
+                <div>
+                  <h3 className="text-2xl md:text-3xl font-black text-slate-800">Android Mobile</h3>
+                  <p className="font-bold text-lime-800">Games I play on the go</p>
+                </div>
+              </div>
+
+              <div className="relative grid sm:grid-cols-2 gap-4 flex-grow">
+                <motion.div
+                  whileHover={{ scale: 1.03, rotate: -1 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="clay-sm bg-surface p-5 flex flex-col items-start gap-3"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/games/pubg-mobile.png"
+                    alt="PUBG Mobile"
+                    width={512}
+                    height={512}
+                    className="clay-sm w-16 h-16 object-cover animate-squish"
+                    loading="lazy"
+                  />
+                  <div>
+                    <h4 className="text-xl font-black text-slate-800">PUBG Mobile</h4>
+                    <p className="text-sm font-semibold text-slate-500 mt-1">
+                      Battle royale — drop in, loot up, and chase the chicken dinner.
+                    </p>
+                  </div>
+                  <span className="mt-auto clay-sm rounded-full! bg-amber-200 px-3 py-1 text-xs font-black uppercase text-amber-900">
+                    Battle Royale
+                  </span>
+                </motion.div>
+
+                <motion.div
+                  whileHover={{ scale: 1.03, rotate: 1 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="clay-sm bg-surface p-5 flex flex-col items-start gap-3"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/games/minecraft.png"
+                    alt="Minecraft"
+                    width={512}
+                    height={512}
+                    className="clay-sm w-16 h-16 object-cover animate-squish"
+                    loading="lazy"
+                  />
+                  <div>
+                    <h4 className="text-xl font-black text-slate-800">Minecraft</h4>
+                    <p className="text-sm font-semibold text-slate-500 mt-1">
+                      Sandbox — build, explore, and survive block by block.
+                    </p>
+                  </div>
+                  <span className="mt-auto clay-sm rounded-full! bg-lime-200 px-3 py-1 text-xs font-black uppercase text-lime-900">
+                    Sandbox
+                  </span>
+                </motion.div>
+              </div>
+            </motion.div>
+          </div>
+        </section>
       </main>
 
       {/* Footer */}
@@ -490,7 +682,7 @@ export default function Home() {
         </div>
       </footer>
       <GeminiChat
-        pageContext="Ini adalah halaman portofolio Bryant (Bryxy), seorang IT Developer & Fullstack/Mobile Developer dari Indonesia. Saat ini bekerja sebagai IT Developer di Kemenangan Masindo Group (sedang mengembangkan dashboard web monitoring pekerjaan antar divisi menggunakan Next.js, Nest.js, Supabase, dan Tailwind CSS). Bryant juga founder Bryxy (https://bryxy-company.vercel.app/), studio produk digital dengan tagline 'Semua berawal dari sini, titik mula.' Produk Bryxy: Doki (game battle kartu monster/TCG multiplatform, dibuat dengan Flutter dan Next.js) dan Moneyzz (aplikasi pengatur keuangan multiplatform untuk mencatat pemasukan & pengeluaran, memantau arus kas, dan scan struk belanja, dibuat dengan Flutter). Juga berpengalaman di Kotlin, Android, React, Laravel, Figma. Bantu pengunjung mengenal Bryant lebih jauh."
+        pageContext="Ini adalah halaman portofolio Bryant (Bryxy), seorang IT Developer & Fullstack/Mobile Developer dari Indonesia. Saat ini bekerja sebagai IT Developer di Kemenangan Masindo Group (sedang mengembangkan dashboard web monitoring pekerjaan antar divisi menggunakan Next.js, Nest.js, Supabase, dan Tailwind CSS). Bryant juga founder Bryxy (https://bryxy-company.vercel.app/), studio produk digital dengan tagline 'Semua berawal dari sini, titik mula.' Produk Bryxy: Doki (game battle kartu monster/TCG multiplatform, dibuat dengan Flutter dan Next.js) dan Moneyzz (aplikasi pengatur keuangan multiplatform untuk mencatat pemasukan & pengeluaran, memantau arus kas, dan scan struk belanja, dibuat dengan Flutter). Juga berpengalaman di Kotlin, Android, React, Laravel, Figma. Di luar coding, Bryant suka bermain game: di PC lewat Steam (profil: https://steamcommunity.com/profiles/76561199491274713/, game yang dimainkan antara lain PEAK, Heartopia, Apex Legends, R.E.P.O., Wild Terra 2: New Lands, dan Masks of the Void: Origins), Epic Games (menyusul), serta game mobile Android PUBG Mobile dan Minecraft. Bantu pengunjung mengenal Bryant lebih jauh."
       />
     </div>
   );
